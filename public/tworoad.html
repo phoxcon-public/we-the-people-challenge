@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The People Framework - The Two Roads</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'oswald': ['Oswald', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-gold': '#D4A84B',
+                        'brand-gold-light': '#E8C87A',
+                        'brand-gold-dark': '#B8942F',
+                        'brand-red': '#E63946',
+                        'brand-red-light': '#FF6B6B',
+                        'brand-dark': '#0A0A0A',
+                        'brand-dark-alt': '#111111',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0A;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #D4A84B;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #D4A84B;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #D4A84B 0%, #B8942F 100%);
+            color: #000;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 168, 75, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 168, 75, 0.4);
+            background: linear-gradient(135deg, #E8C87A 0%, #D4A84B 100%);
+        }
+
+        .btn-outline-red {
+            border: 2px solid #E63946;
+            color: #E63946;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-red:hover {
+            background: rgba(230, 57, 70, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-gold {
+            border: 2px solid #D4A84B;
+            color: #D4A84B;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background: rgba(212, 168, 75, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Two Roads Hero */
+        .two-roads-hero {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.5) 100%);
+        }
+
+        .road-left {
+            background: linear-gradient(135deg, rgba(20,10,10,0.9) 0%, rgba(40,20,20,0.8) 100%),
+                        url('https://images.unsplash.com/photo-1480796927426-f609979314bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .road-right {
+            background: linear-gradient(135deg, rgba(10,20,10,0.8) 0%, rgba(20,40,20,0.7) 100%),
+                        url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Comparison Rows */
+        .comparison-row {
+            position: relative;
+            min-height: 200px;
+        }
+
+        .comparison-left {
+            background: linear-gradient(90deg, rgba(20,10,10,0.95) 0%, rgba(30,15,15,0.9) 100%),
+                        url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .comparison-right {
+            background: linear-gradient(90deg, rgba(10,20,10,0.9) 0%, rgba(15,30,15,0.85) 100%),
+                        url('https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Play Button */
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .play-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.1);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .play-btn::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 14px solid white;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            margin-left: 3px;
+        }
+
+        /* Chevron divider */
+        .chevron-divider {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: #0A0A0A;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .chevron-divider svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        /* Bottom CTA Section */
+        .bottom-cta {
+            background: linear-gradient(180deg, #0A0A0A 0%, #111111 50%, #0A0A0A 100%);
+            position: relative;
+        }
+
+        .bottom-cta::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(20,10,10,0.8) 0%, transparent 100%),
+                        url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.6;
+        }
+
+        .bottom-cta::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(270deg, rgba(10,20,10,0.8) 0%, transparent 100%),
+                        url('https://images.unsplash.com/photo-1614730341194-75c60740a070?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.6;
+        }
+
+        /* Pillars */
+        .pillar-item {
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pillar-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .pillar-item:hover .pillar-icon {
+            filter: drop-shadow(0 0 10px rgba(212, 168, 75, 0.5));
+        }
+
+        .pillar-icon {
+            transition: all 0.3s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(212, 168, 75, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(212, 168, 75, 0.6);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D4A84B;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E8C87A;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .comparison-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="flex -space-x-2">
+                        <div class="w-8 h-8 rounded-full bg-brand-gold border-2 border-black flex items-center justify-center">
+                            <svg class="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                            </svg>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-brand-gold/80 border-2 border-black flex items-center justify-center">
+                            <svg class="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                            </svg>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-brand-gold/60 border-2 border-black flex items-center justify-center">
+                            <svg class="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="font-oswald text-xs text-white/70 tracking-wider uppercase">The People</span>
+                        <span class="font-oswald text-xs text-brand-gold tracking-wider uppercase block">Framework</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center gap-6">
+                    <a href="#home" class="nav-link text-sm font-medium text-white uppercase tracking-wider">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-white uppercase tracking-wider">About</a>
+                    <a href="#challenge" class="nav-link text-sm font-medium text-white uppercase tracking-wider">Challenge</a>
+                    <a href="#training" class="nav-link text-sm font-medium text-white uppercase tracking-wider">Training</a>
+                    <a href="#framework" class="nav-link text-sm font-medium text-white uppercase tracking-wider">Framework</a>
+                    <a href="#leaderboard" class="nav-link text-sm font-medium text-white uppercase tracking-wider">Leaderboard</a>
+                    <a href="#stories" class="nav-link text-sm font-medium text-white uppercase tracking-wider">Stories</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-white uppercase tracking-wider">Contact</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden lg:block">
+                    <a href="#join" class="btn-primary px-6 py-2.5 rounded font-oswald uppercase tracking-wider text-sm">Join The Movement</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-white p-2" aria-label="Toggle menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-80 bg-black/95 backdrop-blur-lg z-50 p-8 lg:hidden">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-white" aria-label="Close menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="flex flex-col gap-6 mt-16">
+                <a href="#home" class="text-lg font-oswald text-white uppercase tracking-wider hover:text-brand-gold transition-colors">Home</a>
+                <a href="#about" class="text-lg font-oswald text-white uppercase tracking-wider hover:text-brand-gold transition-colors">About</a>
+                <a href="#challenge" class="text-lg font-oswald text-white uppercase tracking-wider hover:text-brand-gold transition-colors">Challenge</a>
+                <a href="#training" class="text-lg font-oswald text-white uppercase tracking-wider hover:text-brand-gold transition-colors">Training</a>
+                <a href="#framework" class="text-lg font-oswald text-white uppercase tracking-wider hover:text-brand-gold transition-colors">Framework</a>
+                <a href="#leaderboard" class="text-lg font-oswald text-white uppercase tracking-wider hover:text-brand-gold transition-colors">Leaderboard</a>
+                <a href="#stories" class="text-lg font-oswald text-white uppercase tracking-wider hover:text-brand-gold transition-colors">Stories</a>
+                <a href="#contact" class="text-lg font-oswald text-white uppercase tracking-wider hover:text-brand-gold transition-colors">Contact</a>
+                <a href="#join" class="btn-primary px-6 py-3 rounded text-center font-oswald uppercase tracking-wider mt-4">Join The Movement</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Two Roads Hero Section -->
+    <section id="home" class="two-roads-hero pt-20">
+        <div class="grid lg:grid-cols-2 min-h-[calc(100vh-80px)]">
+            <!-- Left Road - Destruction -->
+            <div class="road-left relative flex flex-col items-center justify-center p-8 lg:p-16 text-center">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80"></div>
+                <div class="relative z-10 max-w-md">
+                    <p class="font-oswald text-sm text-white/80 uppercase tracking-widest mb-2">The Road Of</p>
+                    <h2 class="font-oswald text-5xl sm:text-6xl lg:text-7xl font-bold text-brand-red uppercase tracking-wider mb-4">
+                        Destruction
+                    </h2>
+                    <p class="font-oswald text-sm text-white/70 uppercase tracking-wider mb-6">
+                        Extraction. Control. Dependency
+                    </p>
+                    <p class="text-white/60 text-sm leading-relaxed mb-8">
+                        A system that takes, pollutes, controls, and destroys. The planet pays the price.
+                    </p>
+                    <a href="#destruction" class="btn-outline-red inline-flex items-center gap-2 px-6 py-3 rounded font-oswald uppercase tracking-wider text-sm">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
+                        </svg>
+                        Watch The Path
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Road - Stewardship -->
+            <div class="road-right relative flex flex-col items-center justify-center p-8 lg:p-16 text-center">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60"></div>
+                <div class="relative z-10 max-w-md">
+                    <p class="font-oswald text-sm text-white/80 uppercase tracking-widest mb-2">The Road Of</p>
+                    <h2 class="font-oswald text-5xl sm:text-6xl lg:text-7xl font-bold text-brand-gold uppercase tracking-wider mb-4">
+                        Stewardship
+                    </h2>
+                    <p class="font-oswald text-sm text-white/70 uppercase tracking-wider mb-6">
+                        Truth. Responsibility. Restoration
+                    </p>
+                    <p class="text-white/60 text-sm leading-relaxed mb-8">
+                        A system that builds, restores, and multiplies life. The planet thrives with us.
+                    </p>
+                    <a href="#stewardship" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded font-oswald uppercase tracking-wider text-sm">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
+                        </svg>
+                        Watch The Path
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Message -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center z-20">
+            <p class="font-oswald text-white text-lg uppercase tracking-wider font-bold">The Choice Is Yours.</p>
+            <p class="font-oswald text-white/60 text-sm uppercase tracking-wider mt-1">The future is the fruit of the road you choose.</p>
+            <div class="mt-4 flex justify-center">
+                <div class="w-10 h-10 rounded-full border-2 border-white/30 flex items-center justify-center animate-bounce">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section 1: Identity -->
+    <section class="relative">
+        <div class="comparison-row flex flex-col lg:flex-row">
+            <!-- Left - Identity Taken -->
+            <div class="comparison-left flex-1 p-8 lg:p-12 relative min-h-[250px] flex items-center">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-transparent"></div>
+                <div class="relative z-10 max-w-lg">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="font-oswald text-3xl font-bold text-white/30">01</span>
+                        <h3 class="font-oswald text-2xl lg:text-3xl font-bold text-white uppercase tracking-wider">Identity Taken</h3>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-red/20 border border-brand-red/30 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-white/70 text-sm leading-relaxed">You become a number.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">You lose privacy.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">You lose control.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">You are tracked.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Play Button -->
+            <div class="hidden lg:flex absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+                <div class="play-btn"></div>
+            </div>
+
+            <!-- Right - Identity Restored -->
+            <div class="comparison-right flex-1 p-8 lg:p-12 relative min-h-[250px] flex items-center justify-end">
+                <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/60 to-transparent"></div>
+                <div class="relative z-10 max-w-lg text-right">
+                    <div class="flex items-center justify-end gap-4 mb-4">
+                        <h3 class="font-oswald text-2xl lg:text-3xl font-bold text-white uppercase tracking-wider">Identity Restored</h3>
+                        <span class="font-oswald text-3xl font-bold text-white/30">01</span>
+                    </div>
+                    <div class="flex items-start justify-end gap-4">
+                        <div class="text-right">
+                            <p class="text-white/70 text-sm leading-relaxed">You know who you are.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">You own your purpose.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">You lead your life.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">You are free.</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-gold/20 border border-brand-gold/30 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-6 h-6 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chevron Divider -->
+        <div class="chevron-divider" style="bottom: -20px;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Comparison Section 2: Resources -->
+    <section class="relative pt-10">
+        <div class="comparison-row flex flex-col lg:flex-row">
+            <!-- Left - Resources Controlled -->
+            <div class="comparison-left flex-1 p-8 lg:p-12 relative min-h-[250px] flex items-center">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-transparent"></div>
+                <div class="relative z-10 max-w-lg">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="font-oswald text-3xl font-bold text-white/30">02</span>
+                        <h3 class="font-oswald text-2xl lg:text-3xl font-bold text-white uppercase tracking-wider">Resources Controlled</h3>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-red/20 border border-brand-red/30 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-white/70 text-sm leading-relaxed">Water is charged.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Access is restricted.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">You pay to live.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Dependence grows.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Play Button -->
+            <div class="hidden lg:flex absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+                <div class="play-btn"></div>
+            </div>
+
+            <!-- Right - Resources Protected -->
+            <div class="comparison-right flex-1 p-8 lg:p-12 relative min-h-[250px] flex items-center justify-end">
+                <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/60 to-transparent"></div>
+                <div class="relative z-10 max-w-lg text-right">
+                    <div class="flex items-center justify-end gap-4 mb-4">
+                        <h3 class="font-oswald text-2xl lg:text-3xl font-bold text-white uppercase tracking-wider">Resources Protected</h3>
+                        <span class="font-oswald text-3xl font-bold text-white/30">02</span>
+                    </div>
+                    <div class="flex items-start justify-end gap-4">
+                        <div class="text-right">
+                            <p class="text-white/70 text-sm leading-relaxed">Water is protected.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Access is a right.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Stewardship is the standard.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Communities thrive.</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-gold/20 border border-brand-gold/30 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-6 h-6 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chevron Divider -->
+        <div class="chevron-divider" style="bottom: -20px;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Comparison Section 3: Rights -->
+    <section class="relative pt-10">
+        <div class="comparison-row flex flex-col lg:flex-row">
+            <!-- Left - Rights Removed -->
+            <div class="comparison-left flex-1 p-8 lg:p-12 relative min-h-[250px] flex items-center">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-transparent"></div>
+                <div class="relative z-10 max-w-lg">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="font-oswald text-3xl font-bold text-white/30">03</span>
+                        <h3 class="font-oswald text-2xl lg:text-3xl font-bold text-white uppercase tracking-wider">Rights Removed</h3>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-red/20 border border-brand-red/30 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-white/70 text-sm leading-relaxed">Rights are stripped.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Freedom is limited.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Permissions control you.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">You obey or suffer.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Play Button -->
+            <div class="hidden lg:flex absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+                <div class="play-btn"></div>
+            </div>
+
+            <!-- Right - Rights Honored -->
+            <div class="comparison-right flex-1 p-8 lg:p-12 relative min-h-[250px] flex items-center justify-end">
+                <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/60 to-transparent"></div>
+                <div class="relative z-10 max-w-lg text-right">
+                    <div class="flex items-center justify-end gap-4 mb-4">
+                        <h3 class="font-oswald text-2xl lg:text-3xl font-bold text-white uppercase tracking-wider">Rights Honored</h3>
+                        <span class="font-oswald text-3xl font-bold text-white/30">03</span>
+                    </div>
+                    <div class="flex items-start justify-end gap-4">
+                        <div class="text-right">
+                            <p class="text-white/70 text-sm leading-relaxed">Rights are protected.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Freedom is upheld.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">We the people decide.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Justice is restored.</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-gold/20 border border-brand-gold/30 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-6 h-6 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chevron Divider -->
+        <div class="chevron-divider" style="bottom: -20px;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Comparison Section 4: Planet -->
+    <section class="relative pt-10">
+        <div class="comparison-row flex flex-col lg:flex-row">
+            <!-- Left - Planet Destroyed -->
+            <div class="comparison-left flex-1 p-8 lg:p-12 relative min-h-[250px] flex items-center">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-transparent"></div>
+                <div class="relative z-10 max-w-lg">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="font-oswald text-3xl font-bold text-white/30">04</span>
+                        <h3 class="font-oswald text-2xl lg:text-3xl font-bold text-white uppercase tracking-wider">Planet Destroyed</h3>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-red/20 border border-brand-red/30 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-white/70 text-sm leading-relaxed">Pollution increases.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Land is poisoned.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Oceans die.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">The future is stolen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Play Button -->
+            <div class="hidden lg:flex absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+                <div class="play-btn"></div>
+            </div>
+
+            <!-- Right - Planet Restored -->
+            <div class="comparison-right flex-1 p-8 lg:p-12 relative min-h-[250px] flex items-center justify-end">
+                <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/60 to-transparent"></div>
+                <div class="relative z-10 max-w-lg text-right">
+                    <div class="flex items-center justify-end gap-4 mb-4">
+                        <h3 class="font-oswald text-2xl lg:text-3xl font-bold text-white uppercase tracking-wider">Planet Restored</h3>
+                        <span class="font-oswald text-3xl font-bold text-white/30">04</span>
+                    </div>
+                    <div class="flex items-start justify-end gap-4">
+                        <div class="text-right">
+                            <p class="text-white/70 text-sm leading-relaxed">Land is healed.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Oceans are clean.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">Air is pure.</p>
+                            <p class="text-white/70 text-sm leading-relaxed">The future is secured.</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-lg bg-brand-gold/20 border border-brand-gold/30 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-6 h-6 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chevron Divider -->
+        <div class="chevron-divider" style="bottom: -20px;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Bottom CTA Section -->
+    <section class="bottom-cta relative py-20 lg:py-32">
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-oswald text-4xl sm:text-5xl lg:text-6xl font-bold text-white uppercase tracking-wider mb-2">
+                Two Roads. Two Futures.
+            </h2>
+            <h3 class="font-oswald text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-gold uppercase tracking-wider mb-8">
+                One Choice.
+            </h3>
+            <p class="text-white/70 text-base lg:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+                The road of destruction leads to a dead planet and a lost people. The road of stewardship leads to a restored planet and a free people. Choose truth. Choose responsibility. Choose the future.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#framework" class="btn-primary px-8 py-4 rounded font-oswald uppercase tracking-wider text-sm">
+                    Enter The People Framework
+                </a>
+                <a href="#learn-more" class="btn-outline-gold px-8 py-4 rounded font-oswald uppercase tracking-wider text-sm">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillars Section -->
+    <section class="bg-black py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6">
+                <!-- Truth -->
+                <div class="pillar-item reveal">
+                    <div class="pillar-icon mb-3 flex justify-center">
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-oswald text-xs font-bold text-brand-gold uppercase tracking-wider">Truth</h3>
+                </div>
+
+                <!-- Discipline -->
+                <div class="pillar-item reveal">
+                    <div class="pillar-icon mb-3 flex justify-center">
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-oswald text-xs font-bold text-brand-gold uppercase tracking-wider">Discipline</h3>
+                </div>
+
+                <!-- Skill -->
+                <div class="pillar-item reveal">
+                    <div class="pillar-icon mb-3 flex justify-center">
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-oswald text-xs font-bold text-brand-gold uppercase tracking-wider">Skill</h3>
+                </div>
+
+                <!-- Teamwork -->
+                <div class="pillar-item reveal">
+                    <div class="pillar-icon mb-3 flex justify-center">
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-oswald text-xs font-bold text-brand-gold uppercase tracking-wider">Teamwork</h3>
+                </div>
+
+                <!-- Stewardship -->
+                <div class="pillar-item reveal">
+                    <div class="pillar-icon mb-3 flex justify-center">
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-oswald text-xs font-bold text-brand-gold uppercase tracking-wider">Stewardship</h3>
+                </div>
+
+                <!-- Community -->
+                <div class="pillar-item reveal">
+                    <div class="pillar-icon mb-3 flex justify-center">
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-oswald text-xs font-bold text-brand-gold uppercase tracking-wider">Community</h3>
+                </div>
+
+                <!-- Legacy -->
+                <div class="pillar-item reveal">
+                    <div class="pillar-icon mb-3 flex justify-center">
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-oswald text-xs font-bold text-brand-gold uppercase tracking-wider">Legacy</h3>
+                </div>
+
+                <!-- Legacy (duplicate as in image) -->
+                <div class="pillar-item reveal">
+                    <div class="pillar-icon mb-3 flex justify-center">
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-oswald text-xs font-bold text-brand-gold uppercase tracking-wider">Legacy</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="flex -space-x-2">
+                            <div class="w-6 h-6 rounded-full bg-brand-gold border-2 border-black flex items-center justify-center">
+                                <svg class="w-3 h-3 text-black" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                                </svg>
+                            </div>
+                            <div class="w-6 h-6 rounded-full bg-brand-gold/80 border-2 border-black flex items-center justify-center">
+                                <svg class="w-3 h-3 text-black" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                                </svg>
+                            </div>
+                            <div class="w-6 h-6 rounded-full bg-brand-gold/60 border-2 border-black flex items-center justify-center">
+                                <svg class="w-3 h-3 text-black" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="font-oswald text-sm text-white uppercase tracking-wider">The People Framework</span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed">
+                        Building leaders, transforming communities, and creating lasting impact through truth and stewardship.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-oswald text-brand-gold uppercase tracking-wider text-sm font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-white/60 text-sm hover:text-brand-gold transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-white/60 text-sm hover:text-brand-gold transition-colors">About</a></li>
+                        <li><a href="#challenge" class="text-white/60 text-sm hover:text-brand-gold transition-colors">Challenge</a></li>
+                        <li><a href="#training" class="text-white/60 text-sm hover:text-brand-gold transition-colors">Training</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-oswald text-brand-gold uppercase tracking-wider text-sm font-bold mb-4">Programs</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#framework" class="text-white/60 text-sm hover:text-brand-gold transition-colors">Framework</a></li>
+                        <li><a href="#leaderboard" class="text-white/60 text-sm hover:text-brand-gold transition-colors">Leaderboard</a></li>
+                        <li><a href="#stories" class="text-white/60 text-sm hover:text-brand-gold transition-colors">Stories</a></li>
+                        <li><a href="#contact" class="text-white/60 text-sm hover:text-brand-gold transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-oswald text-brand-gold uppercase tracking-wider text-sm font-bold mb-4">Connect</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-white/60 hover:text-brand-gold transition-colors" aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-white/60 hover:text-brand-gold transition-colors" aria-label="Twitter">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-white/60 hover:text-brand-gold transition-colors" aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-white/60 hover:text-brand-gold transition-colors" aria-label="LinkedIn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/5 text-center">
+                <p class="text-white/40 text-sm">
+                    &copy; 2024 The People Framework. All rights reserved. Choose Truth. Choose Stewardship.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+
+        // Close mobile menu when clicking on a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('active');
+                    }, index * 100);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        const nav = document.querySelector('nav');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.style.background = 'rgba(0, 0, 0, 0.95)';
+            } else {
+                nav.style.background = 'rgba(0, 0, 0, 0.9)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Play button interaction
+        document.querySelectorAll('.play-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Video coming soon! Stay tuned.');
+            });
+        });
+    </script>
+</body>
+</html>
