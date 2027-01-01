@@ -17,7 +17,9 @@ return new class extends Migration
             $table->text('content');
             $table->string('status')->default('draft');
             $table->string('image')->nullable();
-            $table->fullText(['title', 'content']);
+            if (Schema::getConnection()->getDriverName() === 'mysql') {
+                $table->fullText(['title', 'content']);
+            }
             $table->timestamps();
         });
     }

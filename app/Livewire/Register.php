@@ -46,8 +46,6 @@ class Register extends Component
 
     public function render()
     {
-        return view('livewire.register', [
-            'countries' => json_decode(file_get_contents(storage_path('app/private/countries.json')), true),
-        ]);
+        return view('livewire.register');
     }
 }
