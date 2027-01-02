@@ -74,7 +74,9 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": []
+            "dont-discover": [
+                "shankar/laravel-basic-setting"
+            ]
         }
     },
     "config": {
